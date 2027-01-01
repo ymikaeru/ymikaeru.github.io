@@ -34,7 +34,7 @@ const PALAVRAS_DO_MES = [
     sentido: 'A palavra que se concretiza: o que se diz, se faz, sem falsidade.',
     sentidos: [
       ['Verdade', 'o que é de fato, sem mentira'],
-      ['Sinceridade', 'o coração honesto e sério, sem falsidade'],
+      ['Sinceridade', 'o coração em que sentir, dizer e fazer são uma coisa só'],
       ['Na poesia', 'o sentimento verdadeiro do autor, que aparece na obra'],
       ['Origem', 'de ma, “verdadeiro”, e koto, “coisa” ou “palavra”']
     ] },
@@ -43,7 +43,7 @@ const PALAVRAS_DO_MES = [
     sentido: 'O que surge na mente e se guarda no coração: pensamento e sentimento juntos.' },
   { id: 'innen', termo: '因縁', leitura: 'innen', traducao: 'afinidade, causa',
     letras: [['因', 'causa'], ['縁', 'condição, laço']],
-    sentido: 'A causa e o laço que fazem uma coisa acontecer, ou duas pessoas se encontrarem.',
+    sentido: 'A causa e o laço que a faz dar fruto: o que liga alguém, desde antes, a uma pessoa, um lugar, um destino.',
     sentidos: [
       ['Causa', 'no budismo, a causa direta de uma coisa e as condições que a ajudam a acontecer'],
       ['Destino', 'o que já vinha decidido de vidas anteriores'],
@@ -59,7 +59,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'mottainai', termo: '勿体ない', leitura: 'mottainai', traducao: 'desperdício, pena',
     letras: [['勿体', 'o peso, a dignidade de uma coisa'], ['ない', 'não há']],
-    sentido: 'Não se faz jus ao valor da coisa: é pena desperdiçar, ou é bom demais para quem recebe.',
+    sentido: 'A pena de desperdiçar e o respeito pelo valor da coisa, numa palavra só.',
     sentidos: [
       ['Desperdício', 'a pena de perder ou deixar sem uso o que ainda serve'],
       ['Imerecido', 'o que se recebe e parece acima do que se merece'],
@@ -79,7 +79,8 @@ const PALAVRAS_DO_MES = [
       ['Grato', 'que se agradece como coisa rara'],
       ['Oportuno', 'que acontece em boa hora e alegra'],
       ['Precioso', 'digno de reverência'],
-      ['Raro', 'no sentido original, difícil de existir']
+      ['Raro', 'no sentido original, difícil de existir'],
+      ['Obrigado', 'vem daqui a palavra *arigatō*']
     ] },
   { id: 'on', termo: '恩', leitura: 'on', traducao: 'favor, graça, gratidão',
     letras: [['恩', 'bondade, bem que se recebe']],
@@ -117,7 +118,8 @@ const PALAVRAS_DO_MES = [
       ['Mente', 'o que pensa e julga'],
       ['Coração', 'o que sente e se compadece'],
       ['Vontade', 'a intenção de fazer'],
-      ['Essência', 'o sentido mais fundo de uma coisa ou de uma arte']
+      ['Essência', 'o sentido mais fundo de uma coisa ou de uma arte'],
+      ['O órgão', 'o coração do corpo tem outro nome, *shinzō*']
     ] },
   { id: 'hara', termo: '腹', leitura: 'hara', traducao: 'barriga, ventre',
     letras: [['腹', 'barriga; o íntimo']],
@@ -130,7 +132,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'gaman', termo: '我慢', leitura: 'gaman', traducao: 'suportar, ter paciência',
     letras: [['我', 'eu'], ['慢', 'orgulho']],
-    sentido: 'Segurar-se: aguentar a dor, o incômodo, a vontade. Antes, no budismo, era o orgulho do eu.',
+    sentido: 'Aguentar calado a dor, o incômodo ou a vontade. Antes, no budismo, era o orgulho do eu.',
     sentidos: [
       ['Paciência', 'suportar a dor, o incômodo ou a vontade'],
       ['Teimosia', 'insistir na própria vontade'],
@@ -156,7 +158,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'giri', termo: '義理', leitura: 'giri', traducao: 'obrigação, dever',
     letras: [['義', 'o que é justo'], ['理', 'razão']],
-    sentido: 'O que é justo fazer pelos outros: o dever que nasce da relação.',
+    sentido: 'O dever que nasce da relação: o que se faz para não faltar com alguém, mesmo sem vontade.',
     sentidos: [
       ['Razão', 'o caminho certo das coisas e da conduta'],
       ['Dever', 'o que a posição e a moral pedem que se faça ou retribua'],
@@ -165,7 +167,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'muri', termo: '無理', leitura: 'muri', traducao: 'impossível, forçado',
     letras: [['無', 'sem'], ['理', 'razão']],
-    sentido: 'Contra a razão das coisas: o que não dá para fazer, ou só se faz à força.',
+    sentido: 'Contra a razão das coisas: querer à força o que a situação, ou o corpo, não permite.',
     sentidos: [
       ['Sem razão', 'que não faz sentido nem é justo'],
       ['Impossível', 'que é muito difícil ou não dá para fazer'],
@@ -188,7 +190,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'shugyo', termo: '修行', leitura: 'shugyō', traducao: 'treinamento, aprimoramento',
     letras: [['修', 'cultivar, corrigir'], ['行', 'praticar; também “ir”']],
-    sentido: 'Cultivar-se pela prática, em busca do despertar ou do domínio de uma arte.',
+    sentido: 'O treino longo e disciplinado com que a pessoa se cultiva, num caminho religioso ou numa arte.',
     sentidos: [
       ['Prática', 'no budismo, purificar o corpo e a mente em busca do despertar'],
       ['Peregrinação', 'andar de lugar em lugar, pedindo esmolas ou visitando templos'],
@@ -196,7 +198,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'jihi', termo: '慈悲', leitura: 'jihi', traducao: 'misericórdia, compaixão',
     letras: [['慈', 'afeto, benevolência'], ['悲', 'tristeza; também “compaixão”']],
-    sentido: 'Dar alegria e tirar o sofrimento: o afeto de quem se compadece.',
+    sentido: 'O amor que quer dar alegria e a compaixão que quer tirar o sofrimento.',
     sentidos: [
       ['No budismo', 'a compaixão dos budas, que dá alegria às pessoas e tira seu sofrimento'],
       ['Na fala comum', 'o carinho e a pena que se têm por alguém']
@@ -223,7 +225,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'seken', termo: '世間', leitura: 'seken', traducao: 'mundo, sociedade',
     letras: [['世', 'mundo, geração'], ['間', 'espaço entre']],
-    sentido: 'O mundo das pessoas em volta, com o seu olhar e os seus comentários.',
+    sentido: 'O mundo dos outros: parentes, vizinhos, colegas, todos os que podem ver e comentar.',
     sentidos: [
       ['Sociedade', 'o lugar da vida de todo dia e as pessoas que estão nele'],
       ['Convívio', 'as relações de uma pessoa e até onde elas vão'],
@@ -246,7 +248,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'joshiki', termo: '常識', leitura: 'jōshiki', traducao: 'bom senso, senso comum',
     letras: [['常', 'de sempre, comum'], ['識', 'saber']],
-    sentido: 'O saber comum: o que toda pessoa sabe, ou deveria saber, para viver em sociedade.',
+    sentido: 'O senso comum e o bom senso numa palavra só: o que todos sabem e o juízo de quem age conforme isso.',
     sentidos: [
       ['Bom senso', 'o conhecimento e o juízo que se esperam de qualquer pessoa'],
       ['Origem', 'espalhou-se na era Meiji (1868–1912), como tradução do inglês “common sense”']
@@ -260,7 +262,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'kumori', termo: '曇り', leitura: 'kumori', traducao: 'nuvem, mácula',
     letras: [['日', 'sol'], ['雲', 'nuvem']],
-    sentido: 'A nuvem diante do sol: no céu, no espelho, no rosto, no coração.',
+    sentido: 'O que cobre e tira a claridade: do céu, de um espelho, do rosto, do coração.',
     sentidos: [
       ['Nuvens', 'o céu encoberto'],
       ['Embaçado', 'a falta de brilho ou de transparência, como num espelho'],
@@ -277,18 +279,26 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'kotodama', termo: '言霊', leitura: 'kotodama', traducao: 'espírito da palavra',
     letras: [['言', 'palavra'], ['霊', 'espírito']],
-    sentido: 'O espírito que mora na palavra: no Japão antigo, acreditava-se que o que se dizia acontecia.' },
+    sentido: 'O espírito que mora na palavra: no Japão antigo, acreditava-se que o que se dizia acontecia.',
+    sentidos: [
+      ['Crença', 'a palavra dita faz acontecer o que ela diz'],
+      ['Origem', 'já aparece no *Man’yōshū*, coletânea de poemas do século VIII']
+    ] },
   { id: 'makaseru', termo: '任せる', leitura: 'makaseru', traducao: 'entregar, confiar',
     letras: [['任', 'encargo, responsabilidade']],
-    sentido: 'Passar o encargo e confiar: deixar que o outro faça do seu jeito.',
+    sentido: 'Deixar nas mãos de alguém em quem se confia, sem dar palpite.',
     sentidos: [
       ['Confiar', 'entregar um trabalho a alguém e deixar que decida'],
       ['Permitir', 'deixar que a pessoa faça como quiser'],
       ['Deixar estar', 'não interferir, deixar correr']
     ] },
-  { id: 'anjin-ritsumei', termo: '安心立命', leitura: 'anjin ritsumei', traducao: 'paz de espírito',
+  { id: 'anjin-ritsumei', termo: '安心立命', leitura: 'anshin ritsumei', traducao: 'paz de espírito',
     letras: [['安心', 'coração em paz'], ['立命', 'firmar o destino']],
-    sentido: 'O coração em paz, porque se fez tudo o que era possível e o resto ficou com o Céu.' },
+    sentido: 'O coração em paz de quem fez o que podia, deixou o resto com o Céu e não se abala com nada.',
+    sentidos: [
+      ['Confucionismo', 'dar tudo de si, entregar-se ao que o Céu determina e ficar sereno em qualquer situação'],
+      ['Budismo', 'lida *anjin ryūmyō*: a verdadeira paz de quem chegou ao despertar']
+    ] },
   { id: 'kuzen-zetsugo', termo: '空前絶後', leitura: 'kūzen zetsugo', traducao: 'inédito, sem precedentes',
     letras: [['空', 'vazio'], ['前', 'antes'], ['絶', 'cortar-se, cessar'], ['後', 'depois']],
     sentido: 'Vazio antes, cortado depois: nunca houve igual e não se espera que volte a haver.',
@@ -298,29 +308,31 @@ const PALAVRAS_DO_MES = [
       ['No uso', 'o que é raro ao extremo']
     ] },
   { id: 'shinra-bansho', termo: '森羅万象', leitura: 'shinra banshō', traducao: 'todas as coisas',
-    letras: [['森', 'árvores cerradas'], ['羅', 'estender-se em fila'], ['万', 'dez mil'], ['象', 'forma']],
-    sentido: 'As dez mil formas, cerradas como as árvores de uma floresta: tudo o que existe.',
+    letras: [['森', 'árvores cerradas'], ['羅', 'estender-se em fila'], ['万', 'dez mil, isto é, todas'], ['象', 'forma']],
+    sentido: 'Tudo o que existe no universo, como árvores que crescem lado a lado, sem fim.',
     sentidos: [
-      ['Shinra', 'coisas sem conta, uma ao lado da outra'],
-      ['Banshō', 'todas as coisas, cada uma com a sua forma']
+      ['Shinra', 'a imagem de árvores que crescem cerradas, lado a lado, sem fim'],
+      ['Banshō', 'todas as coisas e todo tipo de fenômeno'],
+      ['Universo', 'aqui, a extensão infinita de espaço e tempo que abrange tudo o que existe'],
+      ['Origem', 'expressão budista']
     ] },
   { id: 'kyoshin-tankai', termo: '虚心坦懐', leitura: 'kyoshin tankai', traducao: 'mente aberta',
     letras: [['虚', 'vazio'], ['心', 'coração'], ['坦', 'plano, aberto'], ['懐', 'o que se guarda no peito']],
-    sentido: 'O coração vazio de ideias prontas e o peito aberto, sem nada guardado contra ninguém.',
+    sentido: 'O coração vazio e o peito aberto: ver e ouvir sem ideia formada e sem reserva.',
     sentidos: [
       ['Kyoshin', 'coração vazio: sem ideia pronta nem preconceito'],
       ['Tankai', 'peito aberto: sem mágoa nem reserva']
     ] },
   { id: 'shogyo-mujo', termo: '諸行無常', leitura: 'shogyō mujō', traducao: 'impermanência',
     letras: [['諸', 'todos'], ['行', 'o que se forma'], ['無', 'não haver'], ['常', 'permanência']],
-    sentido: 'Nada do que se forma permanece: tudo nasce, muda e acaba.',
+    sentido: 'Tudo o que existe muda e passa: nada permanece.',
     sentidos: [
       ['No budismo', 'um dos três princípios que resumem o ensinamento do Buda'],
-      ['Na literatura', 'está na abertura do *Heike Monogatari*, no som do sino de um mosteiro']
+      ['Na literatura', 'está na abertura do *Heike Monogatari*, a história da queda de um clã poderoso']
     ] },
   { id: 'senpen-banka', termo: '千変万化', leitura: 'senpen banka', traducao: 'mudanças infinitas',
     letras: [['千', 'mil'], ['変', 'mudar'], ['万', 'dez mil'], ['化', 'transformar-se']],
-    sentido: 'Mil mudanças, dez mil transformações: o que nunca fica numa forma só.',
+    sentido: 'Mil mudanças, dez mil transformações: o que muda sem parar e de todas as formas.',
     sentidos: [
       ['Variedade', 'tomar muitas formas diferentes'],
       ['Sucessão', 'mudar uma vez depois da outra, sem parar']
@@ -382,7 +394,7 @@ const PALAVRAS_DO_MES = [
     ] },
   { id: 'yugen', termo: '幽玄', leitura: 'yūgen', traducao: 'mistério, profundidade',
     letras: [['幽', 'tênue, oculto'], ['玄', 'escuro, profundo']],
-    sentido: 'O que é fundo e velado: sente-se, mas não se alcança até o fim.',
+    sentido: 'O que é profundo e velado: sente-se, mas não se vê até o fundo.',
     sentidos: [
       ['Profundidade', 'o que a inteligência humana não consegue medir'],
       ['Elegância', 'a graça fina e nobre'],
@@ -392,7 +404,7 @@ const PALAVRAS_DO_MES = [
     sentido: 'A mente posta numa coisa só, mergulhada nela por inteiro.',
     sentidos: [
       ['No budismo', 'a mente firme num só ponto, sem se dispersar'],
-      ['No dia a dia', 'dita *zanmai* depois de outra palavra: viver só daquilo'],
+      ['No dia a dia', 'dita *zanmai* depois de outra palavra: viver mergulhado só naquilo'],
       ['Origem', 'do sânscrito *samādhi*; as letras só marcam o som']
     ] }
 ];
