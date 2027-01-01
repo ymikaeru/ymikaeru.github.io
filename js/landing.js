@@ -1,5 +1,6 @@
-// Landing CMU — lógica do poema do mês, calendário vertical e comunicados.
+// Landing CMU — lógica da palavra do mês, do poema, do calendário vertical e dos comunicados.
 // Requer: yamatomizu-data.js (TODAS_POESIAS, MESES_PT, DIAS_SEMANA, FERIADOS_BRASILEIROS)
+//         palavras-data.js (PALAVRAS_DO_MES)
 //         supabase-client.js (window.supabase já inicializado)
 
 (() => {
@@ -68,6 +69,23 @@
       .filter(p => Array.isArray(p.meses) && p.meses.includes(mes1));
     if (!cand.length) return null;
     return cand[(estado.ano * 13 + mes1) % cand.length];
+  }
+
+  // Palavras escolhidas no admin, pelo mês em que entram: { '2027-01': 'sunao' }.
+  // Sem nenhuma (ou com erro de rede), fica o poema.
+  async function carregarPalavrasDoMes() {
+    try {
+      const { data, error } = await window.supabase
+        .from('landing_config').select('palavras_mes').eq('id', 1).maybeSingle();
+      if (!error && data) estado.palavrasMes = data.palavras_mes;
+    } catch (e) { /* fica o poema */ }
+  }
+
+  // A palavra escolhida continua no ar até o mês em que entra a próxima.
+  function palavraDoMes(mesKey) {
+    const escolhas = estado.palavrasMes || {};
+    const desde = Object.keys(escolhas).filter(m => m <= mesKey).sort().pop();
+    return desde && (window.PALAVRAS_DO_MES || []).find(p => p.id === escolhas[desde]);
   }
 
   // Pools sazonais + poema fixado por mês, curados no admin. Query própria
@@ -208,6 +226,7 @@
       return;
     }
     painel.hidden = false;
+    painel.setAttribute('aria-label', 'Poema do mês');
     revelarConteudo(painel, `
       <div class="poema-header">
         ${cabecalhoPoemaHTML(poema)}
@@ -220,6 +239,53 @@
         <p class="poema-traducao">${multilinhaHTML(poema.translation)}</p>
       </div>
     `);
+  }
+
+  // Quem lê não conhece kanji: a leitura (Sunao) é a palavra em destaque, e o
+  // kanji fica pequeno ao lado, com o significado de cada letra embaixo. À
+  // esquerda, o japonês; à direita, o resumo em português, com os sentidos do
+  // dicionário no "Leia mais".
+  function renderPalavra(p) {
+    const painel = document.querySelector('#poema-painel');
+    if (!painel) return;
+    painel.hidden = false;
+    painel.setAttribute('aria-label', 'Palavra do mês');
+    const nome = p.leitura.charAt(0).toUpperCase() + p.leitura.slice(1);
+    const letras = (p.letras || []).map(([letra, sentido]) => `
+          <div><dt lang="ja">${escapar(letra)}</dt><dd>${escapar(sentido)}</dd></div>`).join('');
+    // O analytics-tracker grava o clique em quem tem data-track. O rótulo leva o
+    // mês e a palavra: é o que o admin soma (aba "Palavra do mês").
+    const rotulo = `leia-mais ${chaveDoMes(estado.ano, estado.mes)} ${p.id}`;
+    const sentidos = (p.sentidos || []).map(([curto, explicacao]) => `
+            <div><dt>${escapar(curto)}</dt><dd>${aplicarFormatacao(escapar(explicacao))}</dd></div>`).join('');
+    revelarConteudo(painel, `
+      <h2 class="poema-kicker">Palavra do mês</h2>
+      <div class="palavra-corpo">
+        <div class="palavra-cabeca">
+          <p class="palavra-titulo">
+            <span class="palavra-nome" lang="ja-Latn">${escapar(nome)}</span>
+            <span class="palavra-kanji" lang="ja">${escapar(p.termo)}</span>
+          </p>
+          ${letras ? `<dl class="palavra-letras">${letras}</dl>` : ''}
+        </div>
+        <div class="palavra-verbete">
+          <p class="palavra-sentido">${aplicarFormatacao(escapar(p.sentido))}</p>
+          <p class="palavra-traducao">Em geral se traduz por <em>${escapar(p.traducao)}</em></p>
+          ${sentidos ? `<details class="palavra-mais">
+            <summary data-track="${escapar(rotulo)}"><span class="abrir">Leia mais</span><span class="fechar">Leia menos</span></summary>
+            <dl class="palavra-sentidos">${sentidos}</dl>
+          </details>` : ''}
+        </div>
+      </div>
+    `, () => {
+      // Só abrir conta como clique: aberto, o botão vira "Leia menos".
+      const mais = painel.querySelector('.palavra-mais');
+      if (mais) mais.addEventListener('toggle', () => {
+        const botao = mais.querySelector('summary');
+        if (mais.open) botao.removeAttribute('data-track');
+        else botao.setAttribute('data-track', rotulo);
+      });
+    });
   }
 
   // ------------------------------------------------------------
@@ -511,12 +577,16 @@
     }
     if (estado.configLoaded === undefined) {
       estado.configLoaded = true;
-      await carregarPoolsEOverrides();
+      await Promise.all([carregarPoolsEOverrides(), carregarPalavrasDoMes()]);
     }
-    // Prioridade: poema fixo global → poema fixado neste mês → rotação por estação.
+    // Prioridade: poema fixo global → poema fixado neste mês (os dois são escolha
+    // manual no admin) → palavra do mês (a última escolhida) → rotação de poemas por estação.
     const mesKey = chaveDoMes(estado.ano, estado.mes);
     const pinDoMes = estado.monthOverrides && estado.monthOverrides[mesKey];
-    renderPoema(estado.poemaManual || pinDoMes || poemaDoMes(estado.mes));
+    const poemaEscolhido = estado.poemaManual || pinDoMes;
+    const palavra = !poemaEscolhido && palavraDoMes(mesKey);
+    if (palavra) renderPalavra(palavra);
+    else renderPoema(poemaEscolhido || poemaDoMes(estado.mes));
   }
 
   function inicializar() {
