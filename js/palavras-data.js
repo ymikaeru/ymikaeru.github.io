@@ -61,9 +61,9 @@ const PALAVRAS_DO_MES = [
     letras: [['勿体', 'o peso, a dignidade de uma coisa'], ['ない', 'não há']],
     sentido: 'A pena de desperdiçar e o respeito pelo valor da coisa, numa palavra só.',
     sentidos: [
-      ['Desperdício', 'a pena de perder ou deixar sem uso o que ainda serve'],
-      ['Imerecido', 'o que se recebe e parece acima do que se merece'],
-      ['Impróprio', 'no uso antigo, o que não convém fazer']
+      ['Desperdício', 'a pena de não aproveitar todo o valor de uma coisa, do tempo ou de um talento'],
+      ['Imerecido', 'a gratidão, meio sem jeito, de quem recebe mais do que merece'],
+      ['Impróprio', 'no uso antigo, o que não se deve fazer, como faltar com o respeito aos deuses, aos budas ou a um superior']
     ] },
   { id: 'fuhei-fuman', termo: '不平不満', leitura: 'fuhei fuman', traducao: 'insatisfação, reclamação',
     letras: [['不', 'não'], ['平', 'plano, sereno'], ['満', 'cheio']],
